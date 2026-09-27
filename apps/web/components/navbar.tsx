@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { useState, useEffect } from "react";
 
 // Inline SVGs — Github and Linkedin not available in this lucide-react version
 function GithubIcon({ size = 16 }: { size?: number }) {
@@ -39,22 +39,46 @@ function LinkedinIcon({ size = 16 }: { size?: number }) {
 }
 
 const navLinks = [
-  { label: "Projects", href: "/projects" },
-  { label: "Playground", href: "/playground" },
+  { label: "Home", href: "#home" },
+  { label: "Projects", href: "#projects" },
+  { label: "Skills", href: "#skills" },
+  { label: "Playground", href: "#playground" },
+  { label: "About", href: "#about" },
+  { label: "Contact", href: "#contact" },
 ];
 
 export function Navbar() {
-  const pathname = usePathname();
+  const [activeSection, setActiveSection] = useState("#home");
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            setActiveSection(`#${entry.target.id}`);
+          }
+        });
+      },
+      { threshold: 0.5 }
+    );
+
+    navLinks.forEach((link) => {
+      const element = document.querySelector(link.href);
+      if (element) observer.observe(element);
+    });
+
+    return () => observer.disconnect();
+  }, []);
 
   return (
-    <header className="fixed top-0 left-0 right-0 z-50 border-b border-white/6 bg-[#0a0a0a]/80 backdrop-blur-md">
+    <header className="fixed top-0 left-0 right-0 z-50 border-b border-border bg-background/80 backdrop-blur-md">
       <div className="max-w-6xl mx-auto px-6 h-14 flex items-center justify-between">
         {/* Logo */}
         <Link
           href="/"
-          className="font-mono text-sm font-semibold tracking-tight text-white hover:text-cyan transition-colors"
+          className="font-heading text-lg font-bold tracking-tight text-foreground hover:text-primary transition-colors"
         >
-          <span className="text-cyan">&gt;</span> nijesh
+          <span className="text-primary">&gt;</span> nijesh
         </Link>
 
         {/* Nav links + external icons */}
@@ -63,23 +87,24 @@ export function Navbar() {
             <Link
               key={link.href}
               href={link.href}
-              className={`text-sm transition-colors ${
-                pathname === link.href
-                  ? "text-cyan"
-                  : "text-[#888] hover:text-white"
+              className={`text-sm font-serif transition-colors ${
+                activeSection === link.href
+                  ? "text-primary underline decoration-2 underline-offset-4"
+                  : "text-muted-foreground hover:text-foreground"
               }`}
             >
+              <span className="opacity-50 mr-1 text-xs font-mono">§</span>
               {link.label}
             </Link>
           ))}
 
-          <div className="flex items-center gap-3 ml-2 pl-4 border-l border-white/8">
+          <div className="flex items-center gap-3 ml-2 pl-4 border-l border-border">
             <a
               href="https://github.com/your-username"
               target="_blank"
               rel="noopener noreferrer"
               aria-label="GitHub profile"
-              className="text-[#888] hover:text-white transition-colors"
+              className="text-muted-foreground hover:text-foreground transition-colors"
             >
               <GithubIcon size={16} />
             </a>
@@ -88,7 +113,7 @@ export function Navbar() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="LinkedIn profile"
-              className="text-[#888] hover:text-white transition-colors"
+              className="text-muted-foreground hover:text-foreground transition-colors"
             >
               <LinkedinIcon size={16} />
             </a>

@@ -41,15 +41,15 @@ export function ProjectCard({ project }: { project: Project }) {
   const allTags = Object.values(project.tech_stack).flat();
 
   return (
-    <article className="glow-border rounded-lg bg-[#111] overflow-hidden">
+    <article className="rounded-3xl bg-card border border-border overflow-hidden shadow-[0_4px_12px_rgba(46,39,35,0.05)] hover:shadow-[0_8px_20px_rgba(46,39,35,0.1)] transition-all duration-300 ease-out hover:-translate-y-1 hover:border-primary/20">
       {/* Card header — always visible */}
       <div className="p-6">
         <div className="flex items-start justify-between gap-4">
           <div className="flex-1 min-w-0">
-            <h2 className="text-lg font-semibold text-[#f5f5f5] leading-snug">
+            <h2 className="text-lg font-semibold text-foreground leading-snug">
               {project.title}
             </h2>
-            <p className="text-sm text-[#888] mt-1 leading-relaxed">
+            <p className="text-sm text-foreground/70 mt-1 leading-relaxed">
               {project.tagline}
             </p>
           </div>
@@ -61,18 +61,18 @@ export function ProjectCard({ project }: { project: Project }) {
               target="_blank"
               rel="noopener noreferrer"
               aria-label={`GitHub: ${project.title}`}
-              className="p-1.5 rounded-md text-[#888] hover:text-white hover:bg-white/6 transition-colors"
+              className="p-2 rounded-xl text-foreground/60 hover:text-primary hover:bg-primary/10 transition-colors"
             >
-              <GithubIcon size={15} />
+              <GithubIcon size={16} />
             </a>
             <a
               href={project.links.live_demo}
               target="_blank"
               rel="noopener noreferrer"
               aria-label={`Live demo: ${project.title}`}
-              className="p-1.5 rounded-md text-[#888] hover:text-white hover:bg-white/6 transition-colors"
+              className="p-2 rounded-xl text-foreground/60 hover:text-primary hover:bg-primary/10 transition-colors"
             >
-              <ExternalLink size={15} />
+              <ExternalLink size={16} />
             </a>
           </div>
         </div>
@@ -82,7 +82,7 @@ export function ProjectCard({ project }: { project: Project }) {
           {allTags.map((tag) => (
             <span
               key={tag}
-              className="text-xs px-2 py-0.5 rounded-full border border-white/8 text-[#888] font-mono"
+              className="text-xs px-2.5 py-0.5 rounded-full border border-border text-foreground/60 font-mono"
             >
               {tag}
             </span>
@@ -90,7 +90,7 @@ export function ProjectCard({ project }: { project: Project }) {
         </div>
 
         {/* Architecture string */}
-        <p className="mt-3 text-xs font-mono text-cyan/70 truncate">
+        <p className="mt-4 text-xs font-mono text-primary/70 truncate">
           {project.architecture}
         </p>
       </div>
@@ -99,7 +99,7 @@ export function ProjectCard({ project }: { project: Project }) {
       <button
         onClick={() => setExpanded((v) => !v)}
         aria-expanded={expanded}
-        className="w-full flex items-center justify-between px-6 py-3 border-t border-white/6 text-xs text-[#888] hover:text-[#f5f5f5] hover:bg-white/2 transition-colors"
+        className="w-full flex items-center justify-between px-6 py-3 border-t border-border text-xs text-foreground/60 hover:text-foreground hover:bg-card/50 transition-colors"
       >
         <span>{expanded ? "Hide highlights" : "Show highlights"}</span>
         <ChevronDown
@@ -112,14 +112,14 @@ export function ProjectCard({ project }: { project: Project }) {
 
       {/* Expandable highlights drawer */}
       {expanded && (
-        <div className="px-6 pb-6 border-t border-white/4">
+        <div className="px-6 pb-6 border-t border-border bg-card/50">
           <ul className="mt-4 space-y-2">
             {project.highlights.map((highlight, i) => (
               <li
                 key={i}
-                className="flex gap-3 text-sm text-[#888] leading-relaxed"
+                className="flex gap-3 text-sm text-foreground/70 leading-relaxed"
               >
-                <span className="text-cyan shrink-0 mt-0.5">—</span>
+                <span className="text-primary shrink-0 mt-0.5">•</span>
                 <span>{highlight}</span>
               </li>
             ))}
