@@ -65,7 +65,7 @@ export default async function HomePage() {
       <section id="home" className="relative flex flex-col items-center justify-center min-h-screen px-6 text-center overflow-hidden">
         {/* Landscape Placeholder */}
         <div className="absolute inset-0 z-0 opacity-40 bg-[url('/Gemini_Generated_Image_umpi2eumpi2eumpi.jpeg')] bg-cover bg-center"></div>
-        <div className="absolute inset-0 z-0 opacity-20 bg-gradient-to-b from-background/50 via-background/20 to-background"></div>
+        <div className="absolute inset-0 z-0 opacity-20 bg-linear-to-b from-background/50 via-background/20 to-background"></div>
 
         <div className="relative z-10 flex flex-col items-center gap-6 max-w-3xl">
           <StatusBadge />
@@ -208,7 +208,7 @@ export default async function HomePage() {
             </div>
           </div>
           <div className="relative group">
-            <div className="absolute -inset-1 bg-gradient-to-r from-primary/30 to-secondary/30 rounded-[2rem] blur-xl transition duration-1000 group-hover:bg-primary/40"></div>
+            <div className="absolute -inset-1 bg-linear-to-r from-primary/30 to-secondary/30 rounded-[2rem] blur-xl transition duration-1000 group-hover:bg-primary/40"></div>
             <div className="relative aspect-square rounded-[2rem] bg-card border-2 border-border flex items-center justify-center overflow-hidden shadow-inner p-2">
                <div className="w-full h-full rounded-[1.5rem] border-2 border-dashed border-primary/20 flex items-center justify-center">
                  {/* Placeholder for Profile Image */}
