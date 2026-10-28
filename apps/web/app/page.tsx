@@ -1,27 +1,57 @@
 import Link from "next/link";
 import { ArrowUpRight, Check, ChevronRight, Circle } from "lucide-react";
 import { StatusBadge } from "@/components/status-badge";
-import { portfolioProjects, principles, workAreas } from "./content";
+import { ProjectVisual } from "@/components/project-visual";
+import { portfolioProjects, principles } from "./content";
 
 function SectionLabel({ children }: { children: React.ReactNode }) {
   return <p className="section-label"><span aria-hidden="true">/</span> {children}</p>;
 }
 
+const socialLinks = [
+  { label: "LinkedIn", mark: "in" },
+  { label: "Instagram", mark: "ig" },
+  { label: "Facebook", mark: "f" },
+  { label: "Twitter", mark: "x" },
+  { label: "GitHub", mark: "gh" },
+];
+
 export default function HomePage() {
   return (
     <div className="portfolio-shell">
       <main>
+        <aside className="social-rail" aria-label="Social profiles">
+          {socialLinks.map((social) => (
+            <span
+              key={social.label}
+              className="social-placeholder"
+              title={`${social.label} link coming soon`}
+              aria-label={`${social.label} link coming soon`}
+            >
+              {social.mark}
+            </span>
+          ))}
+          <span className="rail-rule" aria-hidden="true" />
+        </aside>
+        <aside className="email-rail" aria-label="Email contact">
+          <span>Email coming soon</span>
+          <span className="rail-rule" aria-hidden="true" />
+        </aside>
         <section id="home" className="hero section-container">
           <div className="hero-copy">
             <StatusBadge />
-            <p className="eyebrow">FULL-STACK <span>·</span> AI <span>·</span> BACKEND <span>·</span> DEVOPS</p>
-            <h1>I build intelligent products and engineer the systems behind them.</h1>
+            <p className="hero-greeting">Hi, my name is</p>
+            <h1>Nijesh Shrestha</h1>
+            <p className="hero-tagline">Full-stack • AI • DevOps</p>
+            <p className="hero-description">
+              I build modern digital products with a systems-first mindset.
+            </p>
             <p className="hero-description">
               I&apos;m an IT student focused on full-stack software development, AI-powered applications, and reliable backend systems. I enjoy turning practical problems into software and understanding how architecture, performance, and deployment decisions affect real-world systems.
             </p>
             <div className="hero-actions">
               <Link href="#projects" className="button button-primary">Explore my work <ArrowUpRight size={16} /></Link>
-              <span className="button button-quiet" aria-label="Résumé link is not configured">Résumé coming soon</span>
+              <Link href="#about" className="button button-quiet">Learn more</Link>
             </div>
             <p className="hero-meta">IT Student <span>·</span> Nepal <span>·</span> Building in public, one system at a time</p>
           </div>
@@ -39,22 +69,76 @@ export default function HomePage() {
           </div>
         </section>
 
+        <section id="about" className="section-container content-section inline-about-section">
+          <div className="inline-about-layout">
+            <div className="inline-about-copy">
+              <div className="inline-about-intro">
+                <div className="about-intro-block">
+                  <SectionLabel>About</SectionLabel>
+                  <p className="about-kicker">full-stack • ai • systems</p>
+                  <p className="about-lead">
+                    I&apos;m Nijesh Shrestha, an IT student in Nepal building software
+                    that sits at the intersection of product thinking, backend
+                    engineering, and AI-enabled workflows.
+                  </p>
+                  <p className="about-support">
+                    I enjoy turning practical problems into reliable systems — from
+                    interfaces people can use to the architecture, performance, and
+                    deployment choices that keep those products dependable over time.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div className="about-visual-stack">
+              <div className="about-photo-card" aria-label="Profile photo placeholder">
+                <div className="portrait-frame">
+                  <div className="portrait-silhouette">
+                    <span>NS</span>
+                  </div>
+                </div>
+              </div>
+
+              <div className="techstack-panel">
+                <p className="section-label"><span aria-hidden="true">/</span> Tech stack</p>
+                <div className="techstack-list">
+                  {[
+                    "TypeScript",
+                    "React",
+                    "Next.js",
+                    "Node.js",
+                    "Python",
+                    "FastAPI",
+                    "PostgreSQL",
+                    "Docker",
+                    "GitHub Actions",
+                    "AI workflows",
+                  ].map((item) => (
+                    <span key={item}>{item}</span>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
         <section id="projects" className="section-container content-section">
           <SectionLabel>Selected work</SectionLabel>
           <div className="section-heading-row">
             <div><h2>Projects with a point of view.</h2><p>Early-stage work and experiments built around useful problems, clear boundaries, and honest evidence.</p></div>
             <span className="mono section-count">03 / featured</span>
           </div>
-          <div className="project-list">
+          <div className="project-list project-feature-list">
             {portfolioProjects.map((project, index) => (
               <article className="project-row" key={project.id} id={project.id}>
-                <span className="project-index">0{index + 1}</span>
+                <Link href={project.href} className="project-feature-visual"><ProjectVisual projectId={project.id} /><span className="project-index">0{index + 1}</span></Link>
                 <div className="project-main">
-                  <div className="project-title-line"><h3>{project.title}</h3><span className={`project-status ${project.status === "Planned" ? "project-status-muted" : ""}`}>{project.status}</span></div>
+                  <div className="project-title-line"><h3><Link href={project.href}>{project.title}</Link></h3><span className={`project-status ${project.status === "Planned" ? "project-status-muted" : ""}`}>{project.status}</span></div>
                   <p>{project.summary}</p>
                   <p className="project-role">{project.role}</p>
                   <div className="tag-list">{project.stack.map((tag) => <span key={tag}>{tag}</span>)}</div>
                   <p className="project-architecture"><span>flow</span> {project.architecture}</p>
+                  <div className="project-actions"><Link href={project.href} className="case-study-action">View case study <ArrowUpRight size={14} /></Link><span className="case-study-action is-disabled">GitHub coming soon <ArrowUpRight size={14} /></span><span className="case-study-action is-disabled">Live demo coming soon <ArrowUpRight size={14} /></span></div>
                 </div>
                 <Link href={project.href} className="project-link" aria-label={`View ${project.title} details`}><ChevronRight size={20} /></Link>
               </article>
@@ -62,28 +146,53 @@ export default function HomePage() {
           </div>
         </section>
 
-        <section id="lab" className="section-container content-section lab-section">
-          <SectionLabel>What I work on</SectionLabel>
-          <div className="work-grid">
-            {workAreas.map((area) => <article className="work-card" key={area.index}><span className="mono work-index">{area.index}</span><h3>{area.title}</h3><p>{area.description}</p></article>)}
-          </div>
-          <div className="evidence-panel">
-            <div><SectionLabel>Engineering evidence</SectionLabel><h2>Measure the system, not the story.</h2><p>Throughput, latency, error rate, resource use, and failure behavior will live here when experiments are ready to reproduce.</p></div>
-            <div className="evidence-empty"><span className="evidence-icon"><Circle size={10} /></span><span>Experiments coming soon</span><span className="mono">no fabricated metrics</span></div>
-          </div>
-        </section>
-
-        <section id="about" className="section-container content-section about-section">
-          <div><SectionLabel>Working principles</SectionLabel><h2>Build useful products. Understand the systems behind them.</h2></div>
+        <section id="principles" className="section-container content-section about-section">
+          <div><SectionLabel>Working principles</SectionLabel><h2>Make the architecture understandable.</h2></div>
           <ul className="principle-list">{principles.map((principle) => <li key={principle}><Check size={16} />{principle}</li>)}</ul>
         </section>
 
-        <section id="contact" className="section-container contact-section">
-          <SectionLabel>Next signal</SectionLabel>
-          <h2>More details are coming as the work becomes ready to share.</h2>
-          <p>Project links, résumé, and contact details will be added when they are configured and verified.</p>
-          <span className="contact-placeholder">Contact details coming soon</span>
+        <section id="resume" className="section-container content-section resume-preview">
+          <SectionLabel>Resume</SectionLabel>
+          <div className="resume-preview-shell">
+            <div className="resume-preview-copy">
+              <h2>My background, in a concise view.</h2>
+              <p>
+                I&apos;m building practical software across product, backend systems, AI workflows, and deployment thinking. This résumé snapshot keeps the focus on what is real, useful, and ready to share.
+              </p>
+              <div className="hero-actions">
+                <Link href="/resume" className="button button-primary">View résumé <ArrowUpRight size={16} /></Link>
+                <span className="button button-quiet" aria-label="Resume PDF not available yet">PDF coming soon</span>
+              </div>
+            </div>
+
+            <div className="resume-mini-grid">
+              <div className="resume-mini-card">
+                <span className="mono">Focus</span>
+                <strong>Full-stack</strong>
+                <small>Product + systems</small>
+              </div>
+              <div className="resume-mini-card">
+                <span className="mono">Specialty</span>
+                <strong>AI &amp; backend</strong>
+                <small>Workflow design</small>
+              </div>
+              <div className="resume-mini-card">
+                <span className="mono">Location</span>
+                <strong>Nepal</strong>
+                <small>Remote-friendly</small>
+              </div>
+            </div>
+          </div>
         </section>
+
+        <section id="contact" className="section-container content-section get-in-touch">
+          <SectionLabel>Get in touch</SectionLabel>
+          <div className="get-in-touch-content">
+            <div><h2>Let&apos;s build something useful.</h2><p>Project links, résumé, and contact details will be added as they are configured and verified.</p></div>
+            <span className="contact-placeholder">Contact details coming soon</span>
+          </div>
+        </section>
+
       </main>
       <footer className="site-footer section-container"><span>© {new Date().getFullYear()} Nijesh Shrestha</span><span className="mono">built with care / no unsupported claims</span></footer>
     </div>
