@@ -19,9 +19,9 @@ const notoSerif = Noto_Serif({
 });
 
 export const metadata: Metadata = {
-  title: "Portfolio | Full-Stack AI & DevOps Engineer",
+  title: "Nijesh Shrestha | Full-Stack, AI & Backend Engineering",
   description:
-    "Building production-ready AI agents, scalable RAG platforms, and cloud infrastructure.",
+    "A technical portfolio focused on full-stack products, AI-powered applications, and reliable backend systems.",
 };
 
 export default function RootLayout({
