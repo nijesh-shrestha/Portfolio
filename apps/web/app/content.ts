@@ -9,6 +9,8 @@ export interface PortfolioProject {
   stack: string[];
   architecture: string;
   href: string;
+  githubUrl?: string;
+  demoUrl?: string;
 }
 
 export const portfolioProjects: PortfolioProject[] = [
@@ -21,7 +23,7 @@ export const portfolioProjects: PortfolioProject[] = [
     role: "Role and contribution details to be verified.",
     stack: ["Next.js", "FastAPI", "Redis", "PostgreSQL", "Kubernetes", "Helm"],
     architecture: "Web UI → gateway → AI agent → events, data, and deployment infrastructure",
-    href: "#securepipeline",
+    href: "/projects/securepipeline",
   },
   {
     id: "visionx",
@@ -32,7 +34,7 @@ export const portfolioProjects: PortfolioProject[] = [
     role: "Role and contribution details to be verified.",
     stack: ["AI workflows", "Media analysis", "FastAPI", "Evaluation"],
     architecture: "Media input → analysis workflow → interpretable findings",
-    href: "#visionx",
+    href: "/projects/visionx",
   },
   {
     id: "performance-lab",
@@ -43,7 +45,7 @@ export const portfolioProjects: PortfolioProject[] = [
     role: "Planned project; implementation and results are not available yet.",
     stack: ["Benchmarks", "Observability", "Failure testing", "CI"],
     architecture: "Workload → instrumented service → measurements → repeatable report",
-    href: "#performance-lab",
+    href: "/projects/performance-lab",
   },
 ];
 
