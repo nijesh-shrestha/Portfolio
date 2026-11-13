@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ArrowLeft, Download, FileText } from "lucide-react";
+import { MotionSection } from "@/components/motion-section";
 
 const resumeSections = [
   {
@@ -40,11 +41,11 @@ export default function ResumePage() {
 
         <div className="resume-sections">
           {resumeSections.map((section, index) => (
-            <section className="resume-row" key={section.label}>
+            <MotionSection className="resume-row" key={section.label}>
               <span className="resume-number mono">0{index + 1}</span>
               <div><p className="section-label">{section.label}</p><h2>{section.title}</h2><p>{section.description}</p></div>
               <span className="resume-status mono">To be verified</span>
-            </section>
+            </MotionSection>
           ))}
         </div>
 

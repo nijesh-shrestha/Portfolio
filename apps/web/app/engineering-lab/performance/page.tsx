@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 import { useMemo, useState } from "react";
+import { MotionSurface } from "@/components/motion-surface";
 
 const benchmarkPresets = {
   steady: {
@@ -61,10 +62,12 @@ export default function PerformanceLabPage() {
 
         <div className="benchmark-overview">
           {Object.entries(preset.metrics).map(([key, value]) => (
-            <div key={key} className="metric-card">
-              <span className="mono">{key}</span>
-              <strong>{value}</strong>
-            </div>
+            <MotionSurface key={key}>
+              <div className="metric-card">
+                <span className="mono">{key}</span>
+                <strong>{value}</strong>
+              </div>
+            </MotionSurface>
           ))}
         </div>
 

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight, Gauge, Network, ShieldCheck } from "lucide-react";
+import { MotionGroup, MotionLink } from "@/components/motion-elements";
 
 const labHighlights = [
   {
@@ -40,9 +41,9 @@ export default function EngineeringLabPage() {
           This area explains the system behind the product: request flow, architecture boundaries, operational posture, and the kinds of measurements that matter when a platform is still evolving.
         </p>
 
-        <div className="lab-grid">
+        <MotionGroup className="lab-grid">
           {labHighlights.map(({ title, description, href, icon: Icon }) => (
-            <Link href={href} key={title} className="lab-card">
+            <MotionLink href={href} key={title} className="lab-card">
               <div className="lab-card-top">
                 <span className="lab-icon"><Icon size={16} /></span>
                 <span className="mono">lab / {title.toLowerCase().replace(/\s+/g, "-")}</span>
@@ -50,9 +51,9 @@ export default function EngineeringLabPage() {
               <h2>{title}</h2>
               <p>{description}</p>
               <span className="read-more">Open section <ArrowUpRight size={14} /></span>
-            </Link>
+            </MotionLink>
           ))}
-        </div>
+        </MotionGroup>
 
         <section className="lab-summary">
           <div>

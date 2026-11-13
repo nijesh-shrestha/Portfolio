@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { ChevronDown, ExternalLink } from "lucide-react";
+import { motion, useReducedMotion } from "framer-motion";
 
 // Github not available in this lucide-react version
 function GithubIcon({ size = 15 }: { size?: number }) {
@@ -36,12 +37,20 @@ interface Project {
 
 export function ProjectCard({ project }: { project: Project }) {
   const [expanded, setExpanded] = useState(false);
+  const reducedMotion = useReducedMotion();
 
   // Flatten all tech tags
   const allTags = Object.values(project.tech_stack).flat();
 
   return (
-    <article className="rounded-3xl bg-card border border-border overflow-hidden shadow-[0_4px_12px_rgba(46,39,35,0.05)] hover:shadow-[0_8px_20px_rgba(46,39,35,0.1)] transition-all duration-300 ease-out hover:-translate-y-1 hover:border-primary/20">
+    <motion.article
+      className="rounded-3xl bg-card border border-border overflow-hidden shadow-[0_4px_12px_rgba(46,39,35,0.05)] hover:shadow-[0_8px_20px_rgba(46,39,35,0.1)] transition-all duration-300 ease-out hover:border-primary/20"
+      initial={reducedMotion ? false : { opacity: 0, y: 18 }}
+      whileInView={reducedMotion ? undefined : { opacity: 1, y: 0 }}
+      whileHover={reducedMotion ? undefined : { y: -5 }}
+      viewport={{ once: true, amount: 0.12 }}
+      transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+    >
       {/* Card header — always visible */}
       <div className="p-6">
         <div className="flex items-start justify-between gap-4">
@@ -126,6 +135,6 @@ export function ProjectCard({ project }: { project: Project }) {
           </ul>
         </div>
       )}
-    </article>
+    </motion.article>
   );
 }

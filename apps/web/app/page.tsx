@@ -2,6 +2,9 @@ import Link from "next/link";
 import Image from "next/image";
 import { ArrowUpRight, Check } from "lucide-react";
 import { ProjectVisual } from "@/components/project-visual";
+import { MotionSurface } from "@/components/motion-surface";
+import { MotionSection } from "@/components/motion-section";
+import { MotionArticle, MotionGroup } from "@/components/motion-elements";
 import { portfolioProjects, principles } from "./content";
 
 function SectionLabel({ children }: { children: React.ReactNode }) {
@@ -46,7 +49,7 @@ export default function HomePage() {
           </a>
           <span className="rail-rule" aria-hidden="true" />
         </aside>
-        <section id="home" className="hero section-container">
+        <MotionSection id="home" className="hero section-container">
           <div className="hero-copy">
             <p className="hero-greeting">Hi, my name is</p>
             <h1 className="hero-name">Nijesh Shrestha</h1>
@@ -62,9 +65,9 @@ export default function HomePage() {
             </div>
             <p className="hero-meta">IT Student <span>·</span> Nepal <span>·</span> Building in public, one system at a time</p>
           </div>
-        </section>
+        </MotionSection>
 
-        <section id="about" className="section-container content-section inline-about-section">
+        <MotionSection id="about" className="section-container content-section inline-about-section">
           <div className="inline-about-layout">
             <div className="inline-about-copy">
               <div className="inline-about-intro">
@@ -114,17 +117,17 @@ export default function HomePage() {
               </div>
             </div>
           </div>
-        </section>
+        </MotionSection>
 
-        <section id="projects" className="section-container content-section">
+        <MotionSection id="projects" className="section-container content-section">
           <SectionLabel>Selected work</SectionLabel>
           <div className="section-heading-row">
             <div><h2>Some things I&apos;ve built.</h2></div>
           </div>
-          <div className="project-showcase">
+          <MotionGroup className="project-showcase">
             {portfolioProjects.map((project, index) => (
-              <article className={`project-showcase-item ${index % 2 === 1 ? "project-showcase-item-reverse" : ""}`} key={project.id} id={project.id}>
-                <Link href={project.href} className="project-showcase-visual"><ProjectVisual projectId={project.id} /></Link>
+              <MotionArticle className={`project-showcase-item ${index % 2 === 1 ? "project-showcase-item-reverse" : ""}`} key={project.id} id={project.id}>
+                <Link href={project.href} className="project-showcase-visual"><MotionSurface><ProjectVisual projectId={project.id} /></MotionSurface></Link>
                 <div className="project-showcase-content">
                   <p className="project-showcase-kicker">Featured project / 0{index + 1}</p>
                   <div className="project-title-line"><h3><Link href={project.href}>{project.title}</Link></h3><span className={`project-status ${project.status === "Planned" ? "project-status-muted" : ""}`}>{project.status}</span></div>
@@ -133,23 +136,23 @@ export default function HomePage() {
 
                   <div className="project-actions"><Link href={project.href} className="case-study-action">View case study <ArrowUpRight size={14} /></Link><span className="case-study-action is-disabled">GitHub coming soon <ArrowUpRight size={14} /></span><span className="case-study-action is-disabled">Live demo coming soon <ArrowUpRight size={14} /></span></div>
                 </div>
-              </article>
+              </MotionArticle>
             ))}
-          </div>
-        </section>
+          </MotionGroup>
+        </MotionSection>
 
-        <section id="principles" className="section-container content-section about-section">
+        <MotionSection id="principles" className="section-container content-section about-section">
           <div><SectionLabel>Working principles</SectionLabel><h2>Make the architecture understandable.</h2></div>
           <ul className="principle-list">{principles.map((principle) => <li key={principle}><Check size={16} />{principle}</li>)}</ul>
-        </section>
+        </MotionSection>
 
-        <section id="contact" className="section-container content-section get-in-touch">
+        <MotionSection id="contact" className="section-container content-section get-in-touch">
           <SectionLabel>Get in touch</SectionLabel>
           <div className="get-in-touch-content">
             <div><h2>Let&apos;s build something useful.</h2><p>Project links, résumé, and contact details will be added as they are configured and verified.</p></div>
             <Link href="#contact" className="button button-primary contact-action">Get in touch <ArrowUpRight size={16} /></Link>
           </div>
-        </section>
+        </MotionSection>
 
       </main>
       <footer className="site-footer section-container"><span>© {new Date().getFullYear()} Nijesh Shrestha</span><span className="mono">built with care / no unsupported claims</span></footer>

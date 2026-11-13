@@ -3,6 +3,7 @@ import { ArrowLeft, ArrowUpRight, Circle } from "lucide-react";
 import { notFound } from "next/navigation";
 import { portfolioProjects } from "../../content";
 import { ProjectVisual } from "@/components/project-visual";
+import { MotionSection } from "@/components/motion-section";
 
 const caseStudySections = [
   ["Problem", "The practical problem and why it matters will be documented here."],
@@ -56,10 +57,10 @@ export default async function ProjectCaseStudyPage({
 
         <div className="case-study-sections">
           {caseStudySections.map(([title, description], index) => (
-            <section className="case-study-section" key={title}>
+            <MotionSection className="case-study-section" key={title}>
               <span className="mono case-study-number">0{index + 1}</span>
               <div><h2>{title}</h2><p>{description}</p></div>
-            </section>
+            </MotionSection>
           ))}
         </div>
       </main>
