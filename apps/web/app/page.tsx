@@ -60,8 +60,8 @@ export default function HomePage() {
               I&apos;m an IT student focused on full-stack software development, AI-powered applications, and reliable backend systems. I enjoy turning practical problems into software and understanding how architecture, performance, and deployment decisions affect real-world systems.
             </p>
             <div className="hero-actions">
-              <Link href="#projects" className="button button-primary">Explore my work <ArrowUpRight size={16} /></Link>
-              <Link href="#about" className="button button-quiet">Learn more</Link>
+              <Link href="projects" className="button button-primary">Explore my work <ArrowUpRight size={16} /></Link>
+              <Link href="about" className="button button-quiet">Learn more</Link>
             </div>
             <p className="hero-meta">IT Student <span>·</span> Nepal <span>·</span> Building in public, one system at a time</p>
           </div>
@@ -150,7 +150,7 @@ export default function HomePage() {
           <SectionLabel>Get in touch</SectionLabel>
           <div className="get-in-touch-content">
             <div><h2>Let&apos;s build something useful.</h2><p>Project links, résumé, and contact details will be added as they are configured and verified.</p></div>
-            <Link href="#contact" className="button button-primary contact-action">Get in touch <ArrowUpRight size={16} /></Link>
+            <Link href="contact" className="button button-primary contact-action">Get in touch <ArrowUpRight size={16} /></Link>
           </div>
         </MotionSection>
 

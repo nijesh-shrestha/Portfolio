@@ -31,7 +31,7 @@ export default async function ProjectCaseStudyPage({
   return (
     <div className="portfolio-shell">
       <main className="portfolio-page section-container case-study-page">
-        <Link href="/#projects" className="back-link"><ArrowLeft size={14} /> Back to projects</Link>
+        <Link href="/projects" className="back-link"><ArrowLeft size={14} /> Back to projects</Link>
         <div className="case-study-header">
           <div>
             <p className="eyebrow">CASE STUDY / {project.id.toUpperCase()}</p>
