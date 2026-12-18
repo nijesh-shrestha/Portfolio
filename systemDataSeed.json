@@ -1,0 +1,58 @@
+{
+  "profile": {
+    "title": "Full-Stack AI & DevOps Engineer",
+    "headline": "Building production-ready AI agents, scalable RAG platforms, and cloud infrastructure.",
+    "tech_stack": {
+      "frontend": ["Next.js", "React", "Tailwind CSS", "TypeScript"],
+      "backend": ["FastAPI", "Node.js", "Express", "PostgreSQL", "pgvector", "Redis", "MySQL", "MongoDB"],
+      "ai": ["RAG", "AI Agents", "Google ADK", "Vector Search", "Embeddings"],
+      "devops & cloud": ["Docker", "Kubernetes", "Helm", "GitHub Actions", "Jenkins", "Argo CD", "Azure", "Teraform", "Linux", "Bash", "Git"]
+    }
+  },
+  "featured_projects": [
+    {
+      "id": "multi-tenant-saas-platform",
+      "title": "Multi-Tenant SaaS with Automated Infrastructure",
+      "tagline": "Full-stack SaaS application featuring isolated tenant architectures, automated cloud provisioning, and background task processing.",
+      "tech_stack": {
+        "frontend": ["Next.js", "React", "TypeScript", "Tailwind CSS"],
+        "backend": ["Node.js", "FastAPI", "PostgreSQL"],
+        "devops_cloud": ["Docker Compose", "Terraform", "Helm", "GitHub Actions CI/CD"]
+      },
+      "architecture": "Next.js -> FastAPI / Node.js -> PostgreSQL (Per-Tenant Isolation) -> Docker/Helm",
+      "highlights": [
+        "Implemented database isolation strategies (schema-per-tenant) to ensure secure data separation for enterprise clients.",
+        "Integrated end-to-end authentication and automated subscription billing/payment webhooks.",
+        "Built resilient background task processing queues for heavy asynchronous operations.",
+        "Engineered Infrastructure as Code (IaC) using Terraform and Helm charts for zero-downtime containerized deployments."
+      ],
+      "links": {
+        "github": "https://github.com/your-username/multi-tenant-saas",
+        "live_demo": "https://saas-demo.yourdomain.com",
+        "architecture_diagram": "https://github.com/your-username/multi-tenant-saas#architecture"
+      }
+    },
+    {
+      "id": "ai-devops-copilot",
+      "title": "AI-Powered Developer Co-Pilot & DevOps Automation Engine",
+      "tagline": "Autonomous agentic assistant that monitors Kubernetes clusters and GitHub repos to diagnose incidents and auto-apply pull requests.",
+      "tech_stack": {
+        "frontend": ["Next.js", "React", "Tailwind CSS"],
+        "backend_ai": ["FastAPI", "LangGraph", "CrewAI", "PostgreSQL"],
+        "devops_observability": ["Docker", "Kubernetes", "Prometheus", "Grafana", "GitHub Actions"]
+      },
+      "architecture": "Prometheus Alerts -> FastAPI Agentic Loop (LangGraph/CrewAI) -> K8s API / GitHub PRs -> Next.js UI",
+      "highlights": [
+        "Constructed an autonomous AI Agent loop using LangGraph/CrewAI that intercepts Prometheus alert webhooks and parses container logs.",
+        "Integrated vector search against past incident runbooks in PostgreSQL to execute root-cause analysis on failing pods (CrashLoopBackOff).",
+        "Configured full cluster observability with custom Prometheus metrics and Grafana dashboards for real-time monitoring.",
+        "Automated deployment across local (Minikube/k3s) and cloud Kubernetes environments using containerized microservices."
+      ],
+      "links": {
+        "github": "https://github.com/your-username/ai-devops-copilot",
+        "live_demo": "https://copilot-demo.yourdomain.com",
+        "architecture_diagram": "https://github.com/your-username/ai-devops-copilot#system-design"
+      }
+    }
+  ]
+}
