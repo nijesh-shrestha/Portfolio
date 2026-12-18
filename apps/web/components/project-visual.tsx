@@ -1,4 +1,4 @@
-import { BadgeCheck, CalendarCheck, GitPullRequest, ImageIcon, Network, ScanLine, Search } from "lucide-react";
+import { BadgeCheck, CalendarCheck, GitPullRequest, Network, QrCode, ReceiptText, ScanLine, Search, UtensilsCrossed } from "lucide-react";
 
 export function ProjectVisual({ projectId }: { projectId: string }) {
   if (projectId === "securepipeline") {
@@ -17,16 +17,18 @@ export function ProjectVisual({ projectId }: { projectId: string }) {
     );
   }
 
-  if (projectId === "visionx") {
+  if (projectId === "tabletap") {
     return (
-      <div className="project-visual project-visual-vision" aria-label="Illustration of the VisionX media analysis workflow">
-        <div className="visual-window-bar"><span /><span /><span /><small>visionx / analysis</small></div>
-        <div className="vision-visual">
-          <div className="vision-frame"><ImageIcon size={28} /><span>media input</span><i /></div>
-          <div className="vision-scan"><span /><span /><span /></div>
-          <div className="vision-result"><ScanLine size={16} /><span>signals</span><strong>?</strong></div>
+      <div className="project-visual project-visual-tabletap" aria-label="Illustration of the TableTap QR ordering workflow">
+        <div className="visual-window-bar"><span /><span /><span /><small>tabletap / order-flow</small></div>
+        <div className="pipeline-visual">
+          <div className="visual-node"><QrCode size={16} /><span>scan qr</span></div>
+          <div className="visual-connector" />
+          <div className="visual-node"><UtensilsCrossed size={16} /><span>menu</span></div>
+          <div className="visual-connector" />
+          <div className="visual-node"><ReceiptText size={16} /><span>order</span></div>
         </div>
-        <div className="visual-caption mono">input → inspect → explain</div>
+        <div className="visual-caption mono">scan → order → serve</div>
       </div>
     );
   }

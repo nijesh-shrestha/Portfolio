@@ -32,15 +32,59 @@ export const portfolioProjects: PortfolioProject[] = [
     href: "/projects/securepipeline",
   },
   {
-    id: "visionx",
-    title: "VisionX",
+    id: "tabletap",
+    title: "TableTap",
     status: "In progress",
     summary:
-      "AI-assisted media and digital-trust analysis exploring how useful signals can be extracted from visual inputs.",
-    role: "Role and contribution details to be verified.",
-    stack: ["AI workflows", "Media analysis", "FastAPI", "Evaluation"],
-    architecture: "Media input → analysis workflow → interpretable findings",
-    href: "/projects/visionx",
+      "A QR-powered restaurant table management and ordering platform for guests, kitchen, waiters, cashiers, and admins.",
+    role:
+      "Built the full-stack platform: guest QR ordering, real-time kitchen and staff boards, table sessions, role-based access, and admin management.",
+    stack: [
+      "React 19",
+      "TypeScript",
+      "Vite",
+      "Tailwind CSS",
+      "Express 5",
+      "Prisma",
+      "PostgreSQL",
+      "Socket.IO",
+      "Docker",
+    ],
+    architecture:
+      "Guest QR scan → React client → Express API + Socket.IO → Prisma/PostgreSQL → live staff boards",
+    href: "/projects/tabletap",
+    caseStudy: [
+      {
+        title: "Problem",
+        description:
+          "Restaurants often run ordering and table service on paper tickets and memory, which makes it hard to know which table ordered what, keep kitchen and waiters in sync, and track payments and table status during busy service.",
+      },
+      {
+        title: "Solution",
+        description:
+          "TableTap lets guests scan a table QR to open that table's menu, order without an account, and follow progress from pending to served while paying online via eSewa or at the counter. Kitchen, waiter, cashier, and admin boards share the same live orders, with table sessions, role-based access, menu and category management, and printable QR codes.",
+      },
+      {
+        title: "Architecture",
+        description:
+          "A React 19 and Vite client talks to an Express 5 API backed by Prisma and PostgreSQL. Socket.IO pushes order and session updates to customer, kitchen, waiter, and cashier screens in real time. JWT authentication with role-based guards protects staff routes, Cloudinary stores menu images, and node-cron closes expired table sessions.",
+      },
+      {
+        title: "Reliability and security",
+        description:
+          "JWT authentication with role-based route guards for admin, kitchen, waiter, and cashier access, Zod request validation, Helmet headers, an optional restaurant Wi-Fi IP restriction middleware, table-session lifecycle handling, and Docker Compose deployment for the web and API services.",
+      },
+      {
+        title: "Testing and evaluation",
+        description:
+          "The project does not have an automated test suite yet; verification so far is manual across the guest ordering flow, staff boards, and role-based access. Automated coverage is a planned next step.",
+      },
+      {
+        title: "Results and next steps",
+        description:
+          "The guest ordering flow, live kitchen and staff boards, admin management, table sessions, and Docker setup are implemented. Next steps include automated tests, production deployment, and end-to-end verification of online payments.",
+      },
+    ],
   },
   {
     id: "kaamsathi",

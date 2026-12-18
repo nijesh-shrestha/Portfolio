@@ -27,7 +27,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.8,
     },
     {
-      url: `${baseUrl}/projects/visionx`,
+      url: `${baseUrl}/projects/tabletap`,
       lastModified: new Date(),
       priority: 0.8,
     },
