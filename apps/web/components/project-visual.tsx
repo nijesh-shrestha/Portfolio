@@ -1,4 +1,4 @@
-import { BarChart3, GitPullRequest, ImageIcon, Network, ScanLine } from "lucide-react";
+import { BadgeCheck, CalendarCheck, GitPullRequest, ImageIcon, Network, ScanLine, Search } from "lucide-react";
 
 export function ProjectVisual({ projectId }: { projectId: string }) {
   if (projectId === "securepipeline") {
@@ -32,14 +32,16 @@ export function ProjectVisual({ projectId }: { projectId: string }) {
   }
 
   return (
-    <div className="project-visual project-visual-performance" aria-label="Illustration of the Performance and Reliability Lab">
-      <div className="visual-window-bar"><span /><span /><span /><small>performance-lab / run</small></div>
-      <div className="metrics-visual">
-        <div className="metric-lines"><i /><i /><i /><i /><i /></div>
-        <div className="metric-chart"><span /><span /><span /><span /><span /><span /><span /></div>
-        <div className="metric-readout"><BarChart3 size={16} /><strong>p95</strong><b>-- ms</b></div>
+    <div className="project-visual project-visual-marketplace" aria-label="Illustration of the KaamSathi booking workflow">
+      <div className="visual-window-bar"><span /><span /><span /><small>kaamsathi / booking-flow</small></div>
+      <div className="pipeline-visual">
+        <div className="visual-node"><Search size={16} /><span>discover</span></div>
+        <div className="visual-connector" />
+        <div className="visual-node"><BadgeCheck size={16} /><span>verified pro</span></div>
+        <div className="visual-connector" />
+        <div className="visual-node"><CalendarCheck size={16} /><span>booking</span></div>
       </div>
-      <div className="visual-caption mono">measure → compare → learn</div>
+      <div className="visual-caption mono">discover → book → review</div>
     </div>
   );
 }

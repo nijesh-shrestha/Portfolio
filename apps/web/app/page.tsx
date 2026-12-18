@@ -2,6 +2,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { ArrowUpRight, Check } from "lucide-react";
 import { ProjectVisual } from "@/components/project-visual";
+import { SectionLink } from "@/components/section-link";
 import { MotionSurface } from "@/components/motion-surface";
 import { MotionSection } from "@/components/motion-section";
 import { MotionArticle, MotionGroup } from "@/components/motion-elements";
@@ -60,8 +61,8 @@ export default function HomePage() {
               I&apos;m an IT student focused on full-stack software development, AI-powered applications, and reliable backend systems. I enjoy turning practical problems into software and understanding how architecture, performance, and deployment decisions affect real-world systems.
             </p>
             <div className="hero-actions">
-              <Link href="projects" className="button button-primary">Explore my work <ArrowUpRight size={16} /></Link>
-              <Link href="about" className="button button-quiet">Learn more</Link>
+              <SectionLink href="/#projects" className="button button-primary">Explore my work <ArrowUpRight size={16} /></SectionLink>
+              <SectionLink href="/#about" className="button button-quiet">Learn more</SectionLink>
             </div>
             <p className="hero-meta">IT Student <span>·</span> Nepal <span>·</span> Building in public, one system at a time</p>
           </div>
@@ -134,7 +135,19 @@ export default function HomePage() {
                   <p>{project.summary}</p>
                   <div className="tag-list">{project.stack.map((tag) => <span key={tag}>{tag}</span>)}</div>
 
-                  <div className="project-actions"><Link href={project.href} className="case-study-action">View case study <ArrowUpRight size={14} /></Link><span className="case-study-action is-disabled">GitHub coming soon <ArrowUpRight size={14} /></span><span className="case-study-action is-disabled">Live demo coming soon <ArrowUpRight size={14} /></span></div>
+                  <div className="project-actions">
+                    <Link href={project.href} className="case-study-action">View case study <ArrowUpRight size={14} /></Link>
+                    {project.githubUrl ? (
+                      <a href={project.githubUrl} target="_blank" rel="noopener noreferrer" className="case-study-action">GitHub <ArrowUpRight size={14} /></a>
+                    ) : (
+                      <span className="case-study-action is-disabled">GitHub coming soon <ArrowUpRight size={14} /></span>
+                    )}
+                    {project.demoUrl ? (
+                      <a href={project.demoUrl} target="_blank" rel="noopener noreferrer" className="case-study-action">Live demo <ArrowUpRight size={14} /></a>
+                    ) : (
+                      <span className="case-study-action is-disabled">Live demo coming soon <ArrowUpRight size={14} /></span>
+                    )}
+                  </div>
                 </div>
               </MotionArticle>
             ))}

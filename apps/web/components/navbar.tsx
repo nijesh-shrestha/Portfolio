@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { Menu, X } from "lucide-react";
 import { useState } from "react";
+import { SectionLink } from "@/components/section-link";
 
 const navLinks = [
   { label: "Home", href: "/" },
@@ -24,9 +25,9 @@ export function Navbar() {
 
         <nav className="desktop-nav" aria-label="Primary navigation">
           {navLinks.map((link) => (
-            <Link key={link.href} href={link.href} className="nav-link">
+            <SectionLink key={link.href} href={link.href} className="nav-link">
               {link.label}
-            </Link>
+            </SectionLink>
           ))}
           <span className="nav-divider" aria-hidden="true" />
           <Link href="/resume" className="nav-resume">
@@ -49,9 +50,9 @@ export function Navbar() {
       {open && (
         <nav id="mobile-navigation" className="mobile-nav" aria-label="Mobile navigation">
           {navLinks.map((link) => (
-            <Link key={link.href} href={link.href} className="mobile-nav-link" onClick={() => setOpen(false)}>
+            <SectionLink key={link.href} href={link.href} className="mobile-nav-link" onClick={() => setOpen(false)}>
               {link.label}
-            </Link>
+            </SectionLink>
           ))}
           <Link href="/resume" className="nav-resume" onClick={() => setOpen(false)}>
             Resume

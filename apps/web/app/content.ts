@@ -1,5 +1,10 @@
 export type ProjectStatus = "In progress" | "Planned";
 
+export interface CaseStudySection {
+  title: string;
+  description: string;
+}
+
 export interface PortfolioProject {
   id: string;
   title: string;
@@ -11,6 +16,7 @@ export interface PortfolioProject {
   href: string;
   githubUrl?: string;
   demoUrl?: string;
+  caseStudy?: CaseStudySection[];
 }
 
 export const portfolioProjects: PortfolioProject[] = [
@@ -37,15 +43,59 @@ export const portfolioProjects: PortfolioProject[] = [
     href: "/projects/visionx",
   },
   {
-    id: "performance-lab",
-    title: "Performance & Reliability Lab",
-    status: "Planned",
+    id: "kaamsathi",
+    title: "KaamSathi",
+    status: "In progress",
     summary:
-      "A reproducible workspace for measuring throughput, latency, resource use, and failure behavior in real systems.",
-    role: "Planned project; implementation and results are not available yet.",
-    stack: ["Benchmarks", "Observability", "Failure testing", "CI"],
-    architecture: "Workload → instrumented service → measurements → repeatable report",
-    href: "/projects/performance-lab",
+      "A hybrid local-services marketplace connecting customers with verified individual professionals and businesses across Nepal.",
+    role:
+      "Designed and built the full-stack MVP: marketplace discovery, provider verification, booking and quotation workflows, payments, and admin operations.",
+    stack: [
+      "Next.js",
+      "TypeScript",
+      "Express",
+      "PostgreSQL/PostGIS",
+      "Prisma",
+      "Redis",
+      "Stripe",
+      "Docker",
+    ],
+    architecture:
+      "Next.js client → Express API → PostgreSQL/PostGIS + Redis → payments & notifications",
+    href: "/projects/kaamsathi",
+    demoUrl: "https://kaamsathi-web.onrender.com",
+    caseStudy: [
+      {
+        title: "Problem",
+        description:
+          "Finding reliable local service professionals in Nepal is fragmented across informal referrals, phone calls, and unverified listings. Customers lack transparent pricing, availability, and accountability, while independent professionals and small businesses lack structured tools to publish services, manage bookings, and get paid.",
+      },
+      {
+        title: "Solution",
+        description:
+          "KaamSathi is a hybrid marketplace supporting both instant bookings and quotation-based requests. Customers discover services by category and service area, compare providers, book or request quotes, track jobs, pay, and leave reviews. Providers and businesses manage services, availability, technicians, bookings, and payouts from role-specific workspaces.",
+      },
+      {
+        title: "Architecture",
+        description:
+          "A Next.js frontend talks to an Express API organized as a modular monolith. PostgreSQL with PostGIS stores marketplace, location, and booking data through Prisma, Redis backs sessions and a BullMQ notification worker, and payment and messaging providers sit behind adapters. Role-based access control separates customer, provider, technician, business, and admin capabilities.",
+      },
+      {
+        title: "Reliability and security",
+        description:
+          "Phone OTP authentication with session revocation, role-based authorization, provider document verification, audited admin actions, Stripe webhook signature and replay checks, startup environment validation, readiness checks, graceful shutdown, and retryable notification delivery with exponential backoff.",
+      },
+      {
+        title: "Testing and evaluation",
+        description:
+          "Database-backed integration tests cover authentication, catalog, bookings, quotations, payments, reviews, messaging, technician assignment, business membership, and admin workflows. A separate security suite covers phone validation, webhook signatures, and gateway boundaries, and both run in CI against a migrated PostGIS schema.",
+      },
+      {
+        title: "Results and next steps",
+        description:
+          "The backend MVP is implemented and tested, and the web client is integrated for the core customer and provider journeys. Next steps are the remaining admin surfaces, live Stripe onboarding and production webhooks, monitoring and backups, and staging verification of payment and notification providers.",
+      },
+    ],
   },
 ];
 

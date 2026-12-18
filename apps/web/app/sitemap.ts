@@ -32,7 +32,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.8,
     },
     {
-      url: `${baseUrl}/projects/performance-lab`,
+      url: `${baseUrl}/projects/kaamsathi`,
       lastModified: new Date(),
       priority: 0.8,
     },
