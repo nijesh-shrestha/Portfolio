@@ -227,7 +227,7 @@ h1 { margin-bottom: 26px; font-size: clamp(42px, 4vw, 70px); line-height: 1.02; 
 .case-study-page h1 { margin-bottom: 20px; }
 .case-study-header { display: flex; align-items: end; justify-content: space-between; gap: 30px; padding-bottom: 40px; }
 .case-study-header .project-status { display: inline-flex; align-items: center; gap: 6px; flex-shrink: 0; margin-bottom: 8px; }
-.case-study-actions { display: flex; gap: 12px; padding: 18px 0; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+.case-study-actions { display: flex; flex-wrap: wrap; gap: 12px; padding: 18px 0; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
 .case-study-action { display: inline-flex; align-items: center; gap: 8px; padding: 10px 12px; border: 1px solid var(--border); font-family: var(--font-geist-mono), monospace; font-size: 10px; }
 .case-study-action.is-disabled { color: var(--muted-text); }
 .case-study-page > .project-visual { margin: 35px 0 0; min-height: 330px; }
@@ -535,6 +535,14 @@ h1 { margin-bottom: 26px; font-size: clamp(42px, 4vw, 70px); line-height: 1.02; 
   .about-section h2 { margin-bottom: 45px; }
   .social-rail, .email-rail { display: none; }
   .site-footer { display: grid; gap: 10px; }
+}
+
+@media (max-width: 560px) {
+  .project-actions,
+  .case-study-actions { flex-direction: column; align-items: stretch; gap: 8px; }
+  .project-actions .case-study-action,
+  .case-study-actions .case-study-action { justify-content: space-between; }
+  .case-study-action { width: 100%; }
 }
 
 

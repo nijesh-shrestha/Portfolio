@@ -34,8 +34,8 @@ export function ProjectVisual({ projectId }: { projectId: string }) {
   }
 
   return (
-    <div className="project-visual project-visual-marketplace" aria-label="Illustration of the KaamSathi booking workflow">
-      <div className="visual-window-bar"><span /><span /><span /><small>kaamsathi / booking-flow</small></div>
+    <div className="project-visual project-visual-marketplace" aria-label="Illustration of the HouseService booking workflow">
+      <div className="visual-window-bar"><span /><span /><span /><small>houseservice / booking-flow</small></div>
       <div className="pipeline-visual">
         <div className="visual-node"><Search size={16} /><span>discover</span></div>
         <div className="visual-connector" />

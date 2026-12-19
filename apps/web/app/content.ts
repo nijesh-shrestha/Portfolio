@@ -30,6 +30,7 @@ export const portfolioProjects: PortfolioProject[] = [
     stack: ["Next.js", "FastAPI", "Redis", "PostgreSQL", "Kubernetes", "Helm"],
     architecture: "Web UI → gateway → AI agent → events, data, and deployment infrastructure",
     href: "/projects/securepipeline",
+    githubUrl: "https://github.com/nijesh-shrestha/SecurePipeline",
   },
   {
     id: "rest2",
@@ -53,6 +54,7 @@ export const portfolioProjects: PortfolioProject[] = [
     architecture:
       "Guest QR scan → React client → Express API + Socket.IO → Prisma/PostgreSQL → live staff boards",
     href: "/projects/rest2",
+    githubUrl: "https://github.com/nijesh-shrestha/rest2",
     caseStudy: [
       {
         title: "Problem",
@@ -87,8 +89,8 @@ export const portfolioProjects: PortfolioProject[] = [
     ],
   },
   {
-    id: "kaamsathi",
-    title: "KaamSathi",
+    id: "houseservice",
+    title: "HouseService",
     status: "In progress",
     summary:
       "A hybrid local-services marketplace connecting customers with verified individual professionals and businesses across Nepal.",
@@ -106,8 +108,9 @@ export const portfolioProjects: PortfolioProject[] = [
     ],
     architecture:
       "Next.js client → Express API → PostgreSQL/PostGIS + Redis → payments & notifications",
-    href: "/projects/kaamsathi",
+    href: "/projects/houseservice",
     demoUrl: "https://kaamsathi-web.onrender.com",
+    githubUrl: "https://github.com/nijesh-shrestha/HouseService",
     caseStudy: [
       {
         title: "Problem",
@@ -117,7 +120,7 @@ export const portfolioProjects: PortfolioProject[] = [
       {
         title: "Solution",
         description:
-          "KaamSathi is a hybrid marketplace supporting both instant bookings and quotation-based requests. Customers discover services by category and service area, compare providers, book or request quotes, track jobs, pay, and leave reviews. Providers and businesses manage services, availability, technicians, bookings, and payouts from role-specific workspaces.",
+          "HouseService is a hybrid marketplace supporting both instant bookings and quotation-based requests. Customers discover services by category and service area, compare providers, book or request quotes, track jobs, pay, and leave reviews. Providers and businesses manage services, availability, technicians, bookings, and payouts from role-specific workspaces.",
       },
       {
         title: "Architecture",
