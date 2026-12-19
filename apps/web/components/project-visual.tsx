@@ -17,10 +17,10 @@ export function ProjectVisual({ projectId }: { projectId: string }) {
     );
   }
 
-  if (projectId === "tabletap") {
+  if (projectId === "rest2") {
     return (
-      <div className="project-visual project-visual-tabletap" aria-label="Illustration of the TableTap QR ordering workflow">
-        <div className="visual-window-bar"><span /><span /><span /><small>tabletap / order-flow</small></div>
+      <div className="project-visual project-visual-rest2" aria-label="Illustration of the Rest2 QR ordering workflow">
+        <div className="visual-window-bar"><span /><span /><span /><small>rest2 / order-flow</small></div>
         <div className="pipeline-visual">
           <div className="visual-node"><QrCode size={16} /><span>scan qr</span></div>
           <div className="visual-connector" />

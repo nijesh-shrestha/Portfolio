@@ -32,8 +32,8 @@ export const portfolioProjects: PortfolioProject[] = [
     href: "/projects/securepipeline",
   },
   {
-    id: "tabletap",
-    title: "TableTap",
+    id: "rest2",
+    title: "Rest2",
     status: "In progress",
     summary:
       "A QR-powered restaurant table management and ordering platform for guests, kitchen, waiters, cashiers, and admins.",
@@ -52,7 +52,7 @@ export const portfolioProjects: PortfolioProject[] = [
     ],
     architecture:
       "Guest QR scan → React client → Express API + Socket.IO → Prisma/PostgreSQL → live staff boards",
-    href: "/projects/tabletap",
+    href: "/projects/rest2",
     caseStudy: [
       {
         title: "Problem",
@@ -62,7 +62,7 @@ export const portfolioProjects: PortfolioProject[] = [
       {
         title: "Solution",
         description:
-          "TableTap lets guests scan a table QR to open that table's menu, order without an account, and follow progress from pending to served while paying online via eSewa or at the counter. Kitchen, waiter, cashier, and admin boards share the same live orders, with table sessions, role-based access, menu and category management, and printable QR codes.",
+          "Rest2 lets guests scan a table QR to open that table's menu, order without an account, and follow progress from pending to served while paying online via eSewa or at the counter. Kitchen, waiter, cashier, and admin boards share the same live orders, with table sessions, role-based access, menu and category management, and printable QR codes.",
       },
       {
         title: "Architecture",
